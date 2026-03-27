@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমাদের ভালোবাসার জার ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+        
+        body {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+            font-family: 'Hind Siliguri', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .jar-container {
+            position: relative;
+            width: 250px;
+            height: 350px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 4px solid rgba(255, 255, 255, 0.6);
+            border-radius: 40px 40px 100px 100px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1), inset 0 0 20px rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin: 0 auto;
+        }
+
+        .jar-container:hover { transform: scale(1.05); }
+
+        .jar-lid {
+            width: 120px;
+            height: 30px;
+            background: #e91e63;
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 25px;
+            pointer-events: none;
+            z-index: 100;
+            animation: floatUp 3s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-600px) scale(2) rotate(45deg); opacity: 0; }
+        }
+
+        #messageBox {
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4">
+
+    <div class="fixed top-5 right-5 z-50">
+        <audio id="bgMusic" loop src="audio/WhatsApp Audio 2026-03-27 at 7.38.39 PM.mp4"></audio>
+        
+        <button onclick="toggleMusic()" id="musicBtn" class="bg-white/80 backdrop-blur-md border border-pink-300 text-pink-600 px-4 py-2 rounded-full shadow-lg font-bold flex items-center gap-2 transition hover:bg-pink-50">
+            <span id="musicIcon">🎵</span> <span id="btnText">গান বাজাও</span>
+        </button>
+    </div>
+
+    <div class="text-center mb-10">
+        <h1 style="font-family: 'Dancing Script', cursive;" class="text-5xl md:text-6xl text-pink-600 mb-2 drop-shadow-sm">Our Love Jar</h1>
+        <p class="text-gray-600 italic">জারের ওপর ক্লিক করো, আমাদের মিষ্টি স্মৃতিগুলো ভেসে উঠবে...</p>
+    </div>
+
+    <div class="jar-container flex items-center justify-center relative" onclick="revealMemory(event)">
+        <div class="jar-lid shadow-inner"></div>
+        <div class="text-6xl animate-bounce">💌</div>
+    </div>
+
+    <div id="messageBox" class="mt-10 max-w-sm w-full bg-white/90 backdrop-blur p-6 rounded-2xl shadow-2xl text-center border-t-8 border-pink-500">
+        <p id="memoryText" class="text-xl text-gray-700 font-semibold mb-4 leading-relaxed"></p>
+        <p class="text-sm text-pink-400 font-bold italic">❤️ ইতি, তোমার প্রিয়জন</p>
+    </div>
+
+    <script>
+        // এখানে আপনি আপনার স্মৃতিগুলো ইচ্ছামতো যোগ করতে পারেন
+        const memories = [
+            "মনে আছে সেই প্রথম দিনটির কথা? যখন প্রথম তোমার সাথে কথা হয়েছিল! 😍",
+            "তোমার হাসিটা আমার সারা দিনের ক্লান্তি দূর করে দেয়। ❤️",
+            "আজকের এই বিশেষ মেসেজটি তোমার জন্য: আমি সারাজীবন তোমার হাতটি ধরে থাকতে চাই। 💍",
+            "তুমি আমার জীবনের সবথেকে সুন্দর উপহার। 🌹",
+            "চলো আজ আবার নতুন করে প্রেমে পড়ি! 💖",
+            "তোমার ঐ এক চিমটি দুষ্টুমি আমার জগতটা বদলে দেয়। ✨",
+            "সব পরিস্থিতিতে আমি তোমার পাশে থাকতে চাই। 🤝"
+        ];
+
+        const audio = document.getElementById('bgMusic');
+        const btnText = document.getElementById('btnText');
+        const musicIcon = document.getElementById('musicIcon');
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play().catch(error => {
+                    alert("ব্রাউজার পলিসির কারণে প্রথমে স্ক্রিনে কোথাও ক্লিক করে তারপর প্লে বাটন চাপুন।");
+                });
+                btnText.innerText = "বন্ধ করো";
+                musicIcon.innerText = "⏸️";
+            } else {
+                audio.pause();
+                btnText.innerText = "গান বাজাও";
+                musicIcon.innerText = "🎵";
+            }
+        }
+
+        function revealMemory(event) {
+            // হার্ট এনিমেশন তৈরি
+            for(let i=0; i<12; i++) {
+                setTimeout(() => createHeart(event.clientX, event.clientY), i * 50);
+            }
+
+            // মেসেজ দেখানো
+            const box = document.getElementById('messageBox');
+            const text = document.getElementById('memoryText');
+            const randomMemory = memories[Math.floor(Math.random() * memories.length)];
+            
+            box.style.display = 'block';
+            text.innerText = randomMemory;
+
+            // যদি গান অফ থাকে, প্রথম ক্লিকেই প্লে হবে (ঐচ্ছিক)
+            if(audio.paused) {
+                // toggleMusic(); 
+            }
+        }
+
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            
+            // মাউস ক্লিকের আশেপাশে র‍্যান্ডম পজিশন
+            const offsetX = (Math.random() - 0.5) * 150;
+            heart.style.left = (x + offsetX) + 'px';
+            heart.style.top = (y - 20) + 'px';
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
